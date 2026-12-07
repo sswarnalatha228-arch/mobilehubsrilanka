@@ -5,21 +5,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mobile Hub Sri Lanka</title>
+
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#0b1220;color:white}
 header{background:#111c31;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-.logo img{
-width:190px;
-height:75px;
-object-fit:contain;
-display:block;
-}
+.logo img{width:190px;height:75px;object-fit:contain;display:block}
 nav a{color:white;text-decoration:none;margin:0 10px}
 .hero{padding:65px 7%;background:linear-gradient(120deg,#102448,#0b1220);text-align:center}
 .hero h1{font-size:38px;margin-bottom:15px}
 .hero p{color:#cbd5e1;margin-bottom:20px}
 .btn{background:#2563eb;color:white;border:0;padding:12px 22px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:disabled{opacity:.6;cursor:not-allowed}
 section{padding:40px 6%}
 h2{margin-bottom:22px;color:#60a5fa}
 .search{width:100%;padding:14px;border-radius:8px;border:1px solid #334155;background:#17243a;color:white;margin-bottom:20px}
@@ -36,9 +35,19 @@ select{padding:11px;border-radius:7px;background:#17243a;color:white;border:1px 
 input{accent-color:#3b82f6}
 .calc input[type=number]{width:100%;padding:12px;background:#0b1220;color:white;border:1px solid #334155;border-radius:7px;margin:10px 0}
 .result{background:#0b1220;padding:16px;border-radius:8px;margin-top:15px;line-height:2}
+.form-box{background:#17243a;border:1px solid #334155;padding:25px;border-radius:12px;max-width:650px}
+.form-box label{display:block;margin:15px 0 7px}
+.form-box input:not([type=checkbox]),.form-box textarea,.form-box select{width:100%;padding:13px;background:#0b1220;color:white;border:1px solid #334155;border-radius:7px}
+.form-box textarea{min-height:85px;resize:vertical}
+.form-box .consent{display:flex;gap:10px;align-items:flex-start;line-height:1.5;margin:18px 0}
+.form-box .consent input{width:auto;margin-top:4px;flex-shrink:0}
+.form-box .consent label{margin:0}
+.form-box button{margin-top:15px}
+#formStatus{margin-top:15px;line-height:1.5}
 footer{text-align:center;padding:30px;background:#111c31;color:#94a3b8}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -49,6 +58,7 @@ footer{text-align:center;padding:30px;background:#111c31;color:#94a3b8}
 <a href="#home">Home</a>
 <a href="#phones">Phones</a>
 <a href="#calculator">Installments</a>
+<a href="#application">Apply</a>
 </nav>
 </header>
 
@@ -62,33 +72,96 @@ footer{text-align:center;padding:30px;background:#111c31;color:#94a3b8}
 <section id="phones">
 <h2>📱 Our Smartphones</h2>
 <input class="search" id="search" placeholder="Search your favourite phone..." oninput="renderPhones()">
+
 <div class="filters">
 <select id="brand" onchange="renderPhones()">
 <option value="">All Brands</option>
-<option>Apple</option><option>Samsung</option>
-<option>Xiaomi</option><option>Oppo</option>
+<option>Apple</option>
+<option>Samsung</option>
+<option>Xiaomi</option>
+<option>Oppo</option>
 <option>Vivo</option>
 </select>
+
 <select id="condition" onchange="renderPhones()">
 <option value="">New & Used</option>
-<option>New</option><option>Used</option>
+<option>New</option>
+<option>Used</option>
 </select>
 </div>
+
 <div class="products" id="products"></div>
 </section>
 
 <section id="calculator">
 <h2>💰 Installment Calculator</h2>
+
 <div class="calc">
 <label>Phone Price (LKR)</label>
 <input type="number" id="price" value="150000" min="5000">
+
 <label>Initial Payment (LKR)</label>
 <input type="number" id="advance" value="5000" min="5000">
+
 <label>Installment Months</label>
 <input type="number" id="months" value="12" min="1" max="60">
+
 <p class="small">Monthly interest: 3% (Reducing Balance)</p>
+
 <button class="btn" onclick="calculate()">Calculate Installment</button>
 <div class="result" id="result">Choose your payment plan.</div>
+</div>
+</section>
+
+<section id="application">
+<h2>📝 Installment Application</h2>
+
+<div class="form-box">
+<p class="small">Please enter your details to apply for a phone.</p>
+
+<form id="applicationForm">
+
+<label for="customer_name">Full Name *</label>
+<input type="text" id="customer_name" maxlength="150" required>
+
+<label for="nic_number">NIC Number *</label>
+<input type="text" id="nic_number" maxlength="30" required>
+
+<label for="phone_number">Phone Number *</label>
+<input type="tel" id="phone_number" maxlength="30" required>
+
+<label for="address">Address *</label>
+<textarea id="address" maxlength="500" required></textarea>
+
+<label for="occupation">Occupation *</label>
+<input type="text" id="occupation" maxlength="100" required>
+
+<label for="monthly_income">Monthly Income (LKR) *</label>
+<input type="number" id="monthly_income" min="1" max="100000000" required>
+
+<label for="phone_model">Selected Phone *</label>
+<select id="phone_model" required>
+<option value="">Select a phone</option>
+</select>
+
+<div class="consent">
+<input type="checkbox" id="consent_given" required>
+<label for="consent_given">
+I agree to provide these details to Mobile Hub Sri Lanka for the purpose of reviewing my installment application.
+</label>
+</div>
+
+<div class="cf-turnstile"
+data-sitekey="0x4AAAAAAGkYzA-imo68sTGY"
+data-callback="turnstileSuccess"
+data-expired-callback="turnstileExpired">
+</div>
+
+<button type="submit" class="btn" id="submitBtn">Submit Application</button>
+
+<p id="formStatus" role="status"></p>
+
+</form>
 </div>
 </section>
 
@@ -103,6 +176,10 @@ footer{text-align:center;padding:30px;background:#111c31;color:#94a3b8}
 </footer>
 
 <script>
+const SUPABASE_URL = "https://rexpeitaijfzpofxpweb.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_hLd5ZUuDGDwchFxlHFEQug_Tezya3m3";
+
 const phones=[
 {name:"iPhone 13",brand:"Apple",price:150000,condition:"Used",ram:"4GB",storage:"128GB",icon:"📱"},
 {name:"iPhone 15",brand:"Apple",price:230000,condition:"New",ram:"6GB",storage:"128GB",icon:"📱"},
@@ -113,6 +190,16 @@ const phones=[
 {name:"Vivo Y28",brand:"Vivo",price:58000,condition:"New",ram:"8GB",storage:"128GB",icon:"📱"}
 ];
 
+let turnstileToken = "";
+
+function turnstileSuccess(token){
+turnstileToken = token;
+}
+
+function turnstileExpired(){
+turnstileToken = "";
+}
+
 function money(n){
 return "Rs. "+Math.round(n).toLocaleString("en-US");
 }
@@ -121,25 +208,43 @@ function renderPhones(){
 const s=document.getElementById("search").value.toLowerCase();
 const b=document.getElementById("brand").value;
 const c=document.getElementById("condition").value;
+
 const list=phones.filter(p=>
 p.name.toLowerCase().includes(s)&&
-(!b||p.brand===b)&&(!c||p.condition===c)
+(!b||p.brand===b)&&
+(!c||p.condition===c)
 );
-document.getElementById("products").innerHTML=list.map((p,i)=>`
+
+document.getElementById("products").innerHTML=list.map(p=>`
 <div class="card">
 <div class="phone">${p.icon}</div>
 <h3>${p.name}</h3>
 <div class="small">${p.brand} • ${p.condition}</div>
 <div class="price">${money(p.price)}</div>
 <div class="small">RAM: ${p.ram} | Storage: ${p.storage}</div>
-<button class="btn" onclick="selectPhone(${phones.indexOf(p)})">View & Calculate</button>
-</div>`).join("")||"<p>No phones found.</p>";
+<button class="btn" onclick="selectPhone(${phones.indexOf(p)})">Apply for Installment</button>
+</div>
+`).join("")||"<p>No phones found.</p>";
+}
+
+function fillPhoneOptions(){
+const select=document.getElementById("phone_model");
+
+phones.forEach(p=>{
+const option=document.createElement("option");
+option.value=p.name;
+option.textContent=p.name;
+select.appendChild(option);
+});
 }
 
 function selectPhone(i){
 const p=phones[i];
+
 document.getElementById("price").value=p.price;
-document.getElementById("calculator").scrollIntoView({behavior:"smooth"});
+document.getElementById("phone_model").value=p.name;
+
+document.getElementById("application").scrollIntoView({behavior:"smooth"});
 calculate();
 }
 
@@ -147,14 +252,17 @@ function calculate(){
 const price=Number(document.getElementById("price").value);
 const advance=Number(document.getElementById("advance").value);
 const months=Number(document.getElementById("months").value);
+
 if(!Number.isFinite(price)||!Number.isFinite(advance)||!Number.isInteger(months)||price<=0||advance<5000||advance>=price||months<1||months>60){
 document.getElementById("result").innerText="Please enter valid amounts and months.";
 return;
 }
+
 const principal=price-advance;
 const r=0.03;
 const payment=principal*r/(1-Math.pow(1+r,-months));
 const total=advance+payment*months;
+
 document.getElementById("result").innerHTML=
 "Phone Price: "+money(price)+"<br>"+
 "Initial Payment: "+money(advance)+"<br>"+
@@ -163,7 +271,87 @@ document.getElementById("result").innerHTML=
 "Total Interest: "+money(total-price)+"<br>"+
 "Total Payable: "+money(total);
 }
+
+document.getElementById("applicationForm").addEventListener("submit",async function(e){
+
+e.preventDefault();
+
+const status=document.getElementById("formStatus");
+const button=document.getElementById("submitBtn");
+
+if(!turnstileToken){
+status.textContent="Please complete the security check.";
+return;
+}
+
+const data={
+customer_name:document.getElementById("customer_name").value.trim(),
+nic_number:document.getElementById("nic_number").value.trim(),
+phone_number:document.getElementById("phone_number").value.trim(),
+address:document.getElementById("address").value.trim(),
+occupation:document.getElementById("occupation").value.trim(),
+monthly_income:document.getElementById("monthly_income").value,
+phone_model:document.getElementById("phone_model").value,
+consent_given:document.getElementById("consent_given").checked,
+turnstile_token:turnstileToken
+};
+
+button.disabled=true;
+button.textContent="Submitting...";
+status.textContent="Please wait...";
+
+try{
+
+const response=await fetch(
+SUPABASE_URL+"/functions/v1/submit-application",
+{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"apikey":SUPABASE_PUBLISHABLE_KEY
+},
+body:JSON.stringify(data)
+}
+);
+
+const result=await response.json();
+
+if(!response.ok||!result.success){
+throw new Error(result.error||"Could not submit application.");
+}
+
+status.textContent="Your application was submitted successfully. Thank you!";
+
+document.getElementById("applicationForm").reset();
+
+turnstileToken="";
+
+if(window.turnstile){
+window.turnstile.reset();
+}
+
+}catch(error){
+
+status.textContent="Submission failed: "+error.message+". Please try again.";
+
+turnstileToken="";
+
+if(window.turnstile){
+window.turnstile.reset();
+}
+
+}finally{
+
+button.disabled=false;
+button.textContent="Submit Application";
+
+}
+
+});
+
+fillPhoneOptions();
 renderPhones();
+
 </script>
 </body>
 </html>
