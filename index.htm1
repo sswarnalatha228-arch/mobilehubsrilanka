@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobile Hub Sri Lanka</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#0b1220;color:white}
+header{background:#111c31;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:24px;font-weight:bold;color:#60a5fa}
+nav a{color:white;text-decoration:none;margin:0 10px}
+.hero{padding:65px 7%;background:linear-gradient(120deg,#102448,#0b1220);text-align:center}
+.hero h1{font-size:38px;margin-bottom:15px}
+.hero p{color:#cbd5e1;margin-bottom:20px}
+.btn{background:#2563eb;color:white;border:0;padding:12px 22px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block}
+section{padding:40px 6%}
+h2{margin-bottom:22px;color:#60a5fa}
+.search{width:100%;padding:14px;border-radius:8px;border:1px solid #334155;background:#17243a;color:white;margin-bottom:20px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+select{padding:11px;border-radius:7px;background:#17243a;color:white;border:1px solid #334155}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#17243a;border:1px solid #334155;border-radius:12px;padding:18px}
+.phone{height:150px;display:flex;align-items:center;justify-content:center;font-size:65px}
+.card h3{margin:12px 0}
+.price{font-size:22px;color:#60a5fa;font-weight:bold;margin:10px 0}
+.small{font-size:13px;color:#cbd5e1;margin:8px 0}
+.card button{margin-top:10px}
+.calc{background:#17243a;padding:25px;border-radius:12px;max-width:600px}
+input{accent-color:#3b82f6}
+.calc input[type=number]{width:100%;padding:12px;background:#0b1220;color:white;border:1px solid #334155;border-radius:7px;margin:10px 0}
+.result{background:#0b1220;padding:16px;border-radius:8px;margin-top:15px;line-height:2}
+footer{text-align:center;padding:30px;background:#111c31;color:#94a3b8}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">📱 MOBILE HUB</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#phones">Phones</a>
+<a href="#calculator">Installments</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>Mobile Hub Sri Lanka</h1>
+<p>Your Dream Phone, Your Way.</p>
+<p>New & Used Smartphones with Flexible Installments.</p>
+<a href="#phones" class="btn">Explore Phones</a>
+</div>
+
+<section id="phones">
+<h2>📱 Our Smartphones</h2>
+<input class="search" id="search" placeholder="Search your favourite phone..." oninput="renderPhones()">
+<div class="filters">
+<select id="brand" onchange="renderPhones()">
+<option value="">All Brands</option>
+<option>Apple</option><option>Samsung</option>
+<option>Xiaomi</option><option>Oppo</option>
+<option>Vivo</option>
+</select>
+<select id="condition" onchange="renderPhones()">
+<option value="">New & Used</option>
+<option>New</option><option>Used</option>
+</select>
+</div>
+<div class="products" id="products"></div>
+</section>
+
+<section id="calculator">
+<h2>💰 Installment Calculator</h2>
+<div class="calc">
+<label>Phone Price (LKR)</label>
+<input type="number" id="price" value="150000" min="5000">
+<label>Initial Payment (LKR)</label>
+<input type="number" id="advance" value="5000" min="5000">
+<label>Installment Months</label>
+<input type="number" id="months" value="12" min="1" max="60">
+<p class="small">Monthly interest: 3% (Reducing Balance)</p>
+<button class="btn" onclick="calculate()">Calculate Installment</button>
+<div class="result" id="result">Choose your payment plan.</div>
+</div>
+</section>
+
+<section>
+<h2>📞 Contact Us</h2>
+<p>Mobile Hub Sri Lanka</p>
+<p class="small">Contact details will be added by the store administrator.</p>
+</section>
+
+<footer>
+© 2026 Mobile Hub Sri Lanka. All Rights Reserved.
+</footer>
+
+<script>
+const phones=[
+{name:"iPhone 13",brand:"Apple",price:150000,condition:"Used",ram:"4GB",storage:"128GB",icon:"📱"},
+{name:"iPhone 15",brand:"Apple",price:230000,condition:"New",ram:"6GB",storage:"128GB",icon:"📱"},
+{name:"Samsung A55",brand:"Samsung",price:125000,condition:"New",ram:"8GB",storage:"256GB",icon:"📱"},
+{name:"Samsung S23",brand:"Samsung",price:210000,condition:"Used",ram:"8GB",storage:"256GB",icon:"📱"},
+{name:"Redmi Note 13",brand:"Xiaomi",price:65000,condition:"New",ram:"8GB",storage:"128GB",icon:"📱"},
+{name:"Oppo A78",brand:"Oppo",price:72000,condition:"New",ram:"8GB",storage:"256GB",icon:"📱"},
+{name:"Vivo Y28",brand:"Vivo",price:58000,condition:"New",ram:"8GB",storage:"128GB",icon:"📱"}
+];
+
+function money(n){
+return "Rs. "+Math.round(n).toLocaleString("en-US");
+}
+
+function renderPhones(){
+const s=document.getElementById("search").value.toLowerCase();
+const b=document.getElementById("brand").value;
+const c=document.getElementById("condition").value;
+const list=phones.filter(p=>
+p.name.toLowerCase().includes(s)&&
+(!b||p.brand===b)&&(!c||p.condition===c)
+);
+document.getElementById("products").innerHTML=list.map((p,i)=>`
+<div class="card">
+<div class="phone">${p.icon}</div>
+<h3>${p.name}</h3>
+<div class="small">${p.brand} • ${p.condition}</div>
+<div class="price">${money(p.price)}</div>
+<div class="small">RAM: ${p.ram} | Storage: ${p.storage}</div>
+<button class="btn" onclick="selectPhone(${phones.indexOf(p)})">View & Calculate</button>
+</div>`).join("")||"<p>No phones found.</p>";
+}
+
+function selectPhone(i){
+const p=phones[i];
+document.getElementById("price").value=p.price;
+document.getElementById("calculator").scrollIntoView({behavior:"smooth"});
+calculate();
+}
+
+function calculate(){
+const price=Number(document.getElementById("price").value);
+const advance=Number(document.getElementById("advance").value);
+const months=Number(document.getElementById("months").value);
+if(!Number.isFinite(price)||!Number.isFinite(advance)||!Number.isInteger(months)||price<=0||advance<5000||advance>=price||months<1||months>60){
+document.getElementById("result").innerText="Please enter valid amounts and months.";
+return;
+}
+const principal=price-advance;
+const r=0.03;
+const payment=principal*r/(1-Math.pow(1+r,-months));
+const total=advance+payment*months;
+document.getElementById("result").innerHTML=
+"Phone Price: "+money(price)+"<br>"+
+"Initial Payment: "+money(advance)+"<br>"+
+"Finance Amount: "+money(principal)+"<br>"+
+"Monthly Installment: "+money(payment)+"<br>"+
+"Total Interest: "+money(total-price)+"<br>"+
+"Total Payable: "+money(total);
+}
+renderPhones();
+</script>
+</body>
+</html>
