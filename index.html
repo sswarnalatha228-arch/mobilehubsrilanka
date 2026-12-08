@@ -136,8 +136,20 @@ footer{text-align:center;padding:30px;background:#111c31;color:#94a3b8}
 <label for="occupation">Occupation *</label>
 <input type="text" id="occupation" maxlength="100" required>
 
+
 <label for="monthly_income">Monthly Income (LKR) *</label>
-<input type="number" id="monthly_income" min="1" max="100000000" required>
+<input
+  type="number"
+  id="monthly_income"
+  name="monthly_income"
+  min="1"
+  max="100000000"
+  step="1"
+  inputmode="numeric"
+  placeholder="Enter your monthly income"
+  required
+>
+
 
 <label for="phone_model">Selected Phone *</label>
 <select id="phone_model" required>
