@@ -5,373 +5,315 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mobile Hub Sri Lanka</title>
-
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#0b1220;color:white}
-header{background:#111c31;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-.logo img{width:190px;height:75px;object-fit:contain;display:block}
+body{font-family:Arial,sans-serif;background:#0b1220;color:#fff;line-height:1.6}
+header{background:#111c31;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:23px;font-weight:bold;color:#38bdf8}
 nav a{color:white;text-decoration:none;margin:0 10px}
-.hero{padding:65px 7%;background:linear-gradient(120deg,#102448,#0b1220);text-align:center}
-.hero h1{font-size:38px;margin-bottom:15px}
-.hero p{color:#cbd5e1;margin-bottom:20px}
-.btn{background:#2563eb;color:white;border:0;padding:12px 22px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block}
-.btn:disabled{opacity:.6;cursor:not-allowed}
-section{padding:40px 6%}
-h2{margin-bottom:22px;color:#60a5fa}
-.search{width:100%;padding:14px;border-radius:8px;border:1px solid #334155;background:#17243a;color:white;margin-bottom:20px}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
-select{padding:11px;border-radius:7px;background:#17243a;color:white;border:1px solid #334155}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.card{background:#17243a;border:1px solid #334155;border-radius:12px;padding:18px}
-.phone{height:150px;display:flex;align-items:center;justify-content:center;font-size:65px}
-.card h3{margin:12px 0}
-.price{font-size:22px;color:#60a5fa;font-weight:bold;margin:10px 0}
-.small{font-size:13px;color:#cbd5e1;margin:8px 0}
-.card button{margin-top:10px}
-.calc{background:#17243a;padding:25px;border-radius:12px;max-width:600px}
-input{accent-color:#3b82f6}
-.calc input[type=number]{width:100%;padding:12px;background:#0b1220;color:white;border:1px solid #334155;border-radius:7px;margin:10px 0}
-.result{background:#0b1220;padding:16px;border-radius:8px;margin-top:15px;line-height:2}
-.form-box{background:#17243a;border:1px solid #334155;padding:25px;border-radius:12px;max-width:650px}
-.form-box label{display:block;margin:15px 0 7px}
-.form-box input:not([type=checkbox]),.form-box textarea,.form-box select{width:100%;padding:13px;background:#0b1220;color:white;border:1px solid #334155;border-radius:7px}
-.form-box textarea{min-height:85px;resize:vertical}
-.form-box .consent{display:flex;gap:10px;align-items:flex-start;line-height:1.5;margin:18px 0}
-.form-box .consent input{width:auto;margin-top:4px;flex-shrink:0}
-.form-box .consent label{margin:0}
-.form-box button{margin-top:15px}
-#formStatus{margin-top:15px;line-height:1.5}
-footer{text-align:center;padding:30px;background:#111c31;color:#94a3b8}
+.lang button{padding:8px 13px;border:0;border-radius:6px;cursor:pointer;margin-left:5px}
+.lang button.active{background:#38bdf8;color:#06111f}
+.hero{text-align:center;padding:65px 20px;background:linear-gradient(135deg,#10294a,#0b1220)}
+.hero h1{font-size:38px;margin-bottom:12px}
+.hero p{color:#cbd5e1}
+.container{width:90%;max-width:1150px;margin:auto}
+section{padding:45px 0}
+h2{text-align:center;margin-bottom:25px;color:#38bdf8}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.product{background:#17243a;padding:20px;border-radius:12px;text-align:center;border:1px solid #263954}
+.product .phone-icon{font-size:55px;margin-bottom:10px}
+.product h3{margin:8px 0}
+.price{font-size:22px;color:#38bdf8;font-weight:bold;margin:10px}
+.product button,.submit-btn{background:#0284c7;color:white;border:0;padding:12px 20px;border-radius:7px;cursor:pointer;font-weight:bold}
+.product button:hover,.submit-btn:hover{background:#0369a1}
+.panel{background:#17243a;padding:25px;border-radius:12px;max-width:700px;margin:auto}
+label{display:block;margin:13px 0 5px}
+input,select,textarea{width:100%;padding:12px;border-radius:6px;border:1px solid #475569;background:#0b1220;color:white}
+input[type=checkbox]{width:auto;margin-right:8px}
+.checkline{display:flex;align-items:flex-start;gap:7px;margin:18px 0}
+.checkline input{width:auto;margin-top:6px}
+.small{font-size:13px;color:#cbd5e1}
+.result{background:#0b1220;padding:15px;border-radius:8px;margin-top:15px}
+footer{text-align:center;padding:25px;background:#111c31;color:#cbd5e1}
+.hidden{display:none}
+button:disabled{opacity:.5;cursor:not-allowed}
 </style>
 </head>
 
 <body>
 
 <header>
-<div class="logo">
-<img src="mobilehub-logo.png" alt="MobileHub Sri Lanka">
-</div>
-<nav>
-<a href="#home">Home</a>
-<a href="#phones">Phones</a>
-<a href="#calculator">Installments</a>
-<a href="#application">Apply</a>
-</nav>
+  <div class="logo">📱 Mobile Hub Sri Lanka</div>
+  <nav>
+    <a href="#home" data-en="Home" data-si="මුල් පිටුව">Home</a>
+    <a href="#products" data-en="Phones" data-si="දුරකථන">Phones</a>
+    <a href="#application" data-en="Apply" data-si="අයදුම් කරන්න">Apply</a>
+  </nav>
+  <div class="lang">
+    <button id="siBtn" onclick="setLanguage('si')">සිංහල</button>
+    <button id="enBtn" class="active" onclick="setLanguage('en')">English</button>
+  </div>
 </header>
 
 <div class="hero" id="home">
-<h1>Mobile Hub Sri Lanka</h1>
-<p>Your Dream Phone, Your Way.</p>
-<p>New & Used Smartphones with Flexible Installments.</p>
-<a href="#phones" class="btn">Explore Phones</a>
+  <h1 data-en="Welcome to Mobile Hub Sri Lanka" data-si="Mobile Hub Sri Lanka වෙත සාදරයෙන් පිළිගනිමු">Welcome to Mobile Hub Sri Lanka</h1>
+  <p data-en="Get your favourite smartphone with easy payment options." data-si="ඔබ කැමති ස්මාර්ට් දුරකථනය පහසු ගෙවීමේ ක්‍රම සමඟ ලබාගන්න.">Get your favourite smartphone with easy payment options.</p>
 </div>
 
-<section id="phones">
-<h2>📱 Our Smartphones</h2>
-<input class="search" id="search" placeholder="Search your favourite phone..." oninput="renderPhones()">
-
-<div class="filters">
-<select id="brand" onchange="renderPhones()">
-<option value="">All Brands</option>
-<option>Apple</option>
-<option>Samsung</option>
-<option>Xiaomi</option>
-<option>Oppo</option>
-<option>Vivo</option>
-</select>
-
-<select id="condition" onchange="renderPhones()">
-<option value="">New & Used</option>
-<option>New</option>
-<option>Used</option>
-</select>
-</div>
-
-<div class="products" id="products"></div>
+<section id="products" class="container">
+  <h2 data-en="Our Smartphones" data-si="අපගේ දුරකථන">Our Smartphones</h2>
+  <div class="products" id="productList"></div>
 </section>
 
-<section id="calculator">
-<h2>💰 Installment Calculator</h2>
-
-<div class="calc">
-<label>Phone Price (LKR)</label>
-<input type="number" id="price" value="150000" min="5000">
-
-<label>Initial Payment (LKR)</label>
-<input type="number" id="advance" value="5000" min="5000">
-
-<label>Installment Months</label>
-<input type="number" id="months" value="12" min="1" max="60">
-
-<p class="small">Monthly interest: 3% (Reducing Balance)</p>
-
-<button class="btn" onclick="calculate()">Calculate Installment</button>
-<div class="result" id="result">Choose your payment plan.</div>
-</div>
+<section class="container">
+  <h2 data-en="Advance Payment Calculator" data-si="මුල් ගෙවීම ගණනය කිරීම">Advance Payment Calculator</h2>
+  <div class="panel">
+    <label data-en="Select Phone" data-si="දුරකථනය තෝරන්න">Select Phone</label>
+    <select id="calcPhone" onchange="calculateAdvance()">
+      <option value="">Select a phone</option>
+    </select>
+    <div class="result">
+      <p><span data-en="Phone Price:" data-si="දුරකථනයේ මිල:">Phone Price:</span> <strong id="calcPrice">-</strong></p>
+      <p><span data-en="Advance Payment:" data-si="මුල් ගෙවීම:">Advance Payment:</span> <strong id="calcAdvance">-</strong></p>
+      <p class="small" data-en="Up to LKR 100,000: LKR 5,000 advance. Above LKR 100,000: 30% advance." data-si="රු. 100,000 දක්වා: රු. 5,000 මුල් ගෙවීම. ඊට වැඩි නම්: 30% මුල් ගෙවීම.">Up to LKR 100,000: LKR 5,000 advance. Above LKR 100,000: 30% advance.</p>
+    </div>
+  </div>
 </section>
 
-<section id="application">
-<h2>📝 Installment Application</h2>
+<section id="application" class="container">
+  <h2 data-en="Customer Application" data-si="පාරිභෝගික අයදුම්පත">Customer Application</h2>
+  <div class="panel">
 
-<div class="form-box">
-<p class="small">Please enter your details to apply for a phone.</p>
+    <form id="applicationForm">
+      <label for="customer_name" data-en="Full Name *" data-si="සම්පූර්ණ නම *">Full Name *</label>
+      <input id="customer_name" required maxlength="120">
 
-<form id="applicationForm">
+      <label for="nic_number" data-en="NIC Number *" data-si="ජාතික හැඳුනුම්පත් අංකය *">NIC Number *</label>
+      <input id="nic_number" required maxlength="20" autocomplete="off">
 
-<label for="customer_name">Full Name *</label>
-<input type="text" id="customer_name" maxlength="150" required>
+      <label for="phone_number" data-en="Phone Number *" data-si="දුරකථන අංකය *">Phone Number *</label>
+      <input id="phone_number" type="tel" required maxlength="20">
 
-<label for="nic_number">NIC Number *</label>
-<input type="text" id="nic_number" maxlength="30" required>
+      <label for="address" data-en="Home Address *" data-si="නිවසේ ලිපිනය *">Home Address *</label>
+      <textarea id="address" required maxlength="500"></textarea>
 
-<label for="phone_number">Phone Number *</label>
-<input type="tel" id="phone_number" maxlength="30" required>
+      <label for="occupation" data-en="Occupation *" data-si="රැකියාව *">Occupation *</label>
+      <input id="occupation" required maxlength="120">
 
-<label for="address">Address *</label>
-<textarea id="address" maxlength="500" required></textarea>
+      <label for="monthly_income" data-en="Monthly Income (LKR) *" data-si="මාසික ආදායම (රු.) *">Monthly Income (LKR) *</label>
+      <input type="number" id="monthly_income" min="1" max="100000000" step="1" required>
 
-<label for="occupation">Occupation *</label>
-<input type="text" id="occupation" maxlength="100" required>
+      <label for="phone_model" data-en="Selected Phone *" data-si="තෝරාගත් දුරකථනය *">Selected Phone *</label>
+      <select id="phone_model" required>
+        <option value="">Select a phone</option>
+      </select>
 
+      <label for="price" data-en="Phone Price (LKR)" data-si="දුරකථනයේ මිල (රු.)">Phone Price (LKR)</label>
+      <input type="number" id="price" readonly>
 
-<label for="monthly_income">Monthly Income (LKR) *</label>
-<input
-  type="number"
-  id="monthly_income"
-  name="monthly_income"
-  min="1"
-  max="100000000"
-  step="1"
-  inputmode="numeric"
-  placeholder="Enter your monthly income"
-  required
->
+      <label for="advance" data-en="Advance Payment (LKR)" data-si="මුල් ගෙවීම (රු.)">Advance Payment (LKR)</label>
+      <input type="number" id="advance" readonly>
 
+      <div class="checkline">
+        <input type="checkbox" id="consent" required>
+        <label for="consent" class="small" data-en="I agree to provide these details for my phone purchase application. I understand that my information will be used to process this application." data-si="දුරකථනය මිලදී ගැනීමේ අයදුම්පත සැකසීම සඳහා මෙම තොරතුරු ලබාදීමට මම එකඟ වෙමි. මෙම තොරතුරු අයදුම්පත සැකසීමට භාවිත කරන බව මම දනිමි.">I agree to provide these details for my phone purchase application. I understand that my information will be used to process this application.</label>
+      </div>
 
-<label for="phone_model">Selected Phone *</label>
-<select id="phone_model" required>
-<option value="">Select a phone</option>
-</select>
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAGkYzA-imo68sTGY"></div>
 
-<div class="consent">
-<input type="checkbox" id="consent_given" required>
-<label for="consent_given">
-I agree to provide these details to Mobile Hub Sri Lanka for the purpose of reviewing my installment application.
-</label>
-</div>
+      <p class="small" style="margin:12px 0" data-en="Please complete the security check before submitting." data-si="අයදුම්පත යැවීමට පෙර ආරක්ෂක පරීක්ෂාව සම්පූර්ණ කරන්න.">Please complete the security check before submitting.</p>
 
-<div class="cf-turnstile"
-data-sitekey="0x4AAAAAAGkYzA-imo68sTGY"
-data-callback="turnstileSuccess"
-data-expired-callback="turnstileExpired">
-</div>
+      <button class="submit-btn" id="submitBtn" type="submit" data-en="Submit Application" data-si="අයදුම්පත යවන්න">Submit Application</button>
+      <p id="formMessage" style="margin-top:15px"></p>
+    </form>
 
-<button type="submit" class="btn" id="submitBtn">Submit Application</button>
+    <div id="paymentInfo" class="result hidden">
+      <h3 data-en="Application Submitted" data-si="අයදුම්පත යොමු කරන ලදී">Application Submitted</h3>
+      <p data-en="Your application was received. Please contact the shop to confirm payment details." data-si="ඔබගේ අයදුම්පත ලැබුණි. ගෙවීම් විස්තර තහවුරු කර ගැනීමට වෙළඳසැල අමතන්න.">Your application was received. Please contact the shop to confirm payment details.</p>
+      <p><strong data-en="Advance Payment:" data-si="මුල් ගෙවීම:">Advance Payment:</strong> <span id="confirmedAdvance"></span></p>
+      <p style="margin-top:12px" data-en="Bank account details will be provided by the shop after confirmation." data-si="තහවුරු කිරීමෙන් පසු බැංකු ගිණුම් විස්තර වෙළඳසැලෙන් ලබාදෙනු ඇත.">Bank account details will be provided by the shop after confirmation.</p>
+    </div>
 
-<p id="formStatus" role="status"></p>
-
-</form>
-</div>
-</section>
-
-<section>
-<h2>📞 Contact Us</h2>
-<p>Mobile Hub Sri Lanka</p>
-<p class="small">Contact details will be added by the store administrator.</p>
+  </div>
 </section>
 
 <footer>
-© 2026 Mobile Hub Sri Lanka. All Rights Reserved.
+  <p>© 2026 Mobile Hub Sri Lanka. All Rights Reserved.</p>
 </footer>
 
 <script>
 const SUPABASE_URL = "https://rexpeitaijfzpofxpweb.supabase.co";
-
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_hLd5ZUuDGDwchFxlHFEQug_Tezya3m3";
 
-const phones=[
-{name:"iPhone 13",brand:"Apple",price:150000,condition:"Used",ram:"4GB",storage:"128GB",icon:"📱"},
-{name:"iPhone 15",brand:"Apple",price:230000,condition:"New",ram:"6GB",storage:"128GB",icon:"📱"},
-{name:"Samsung A55",brand:"Samsung",price:125000,condition:"New",ram:"8GB",storage:"256GB",icon:"📱"},
-{name:"Samsung S23",brand:"Samsung",price:210000,condition:"Used",ram:"8GB",storage:"256GB",icon:"📱"},
-{name:"Redmi Note 13",brand:"Xiaomi",price:65000,condition:"New",ram:"8GB",storage:"128GB",icon:"📱"},
-{name:"Oppo A78",brand:"Oppo",price:72000,condition:"New",ram:"8GB",storage:"256GB",icon:"📱"},
-{name:"Vivo Y28",brand:"Vivo",price:58000,condition:"New",ram:"8GB",storage:"128GB",icon:"📱"}
+const phones = [
+  {name:"iPhone 13",price:165000},
+  {name:"iPhone 15",price:285000},
+  {name:"Samsung A55",price:125000},
+  {name:"Samsung S23",price:235000},
+  {name:"Redmi Note 13",price:65000},
+  {name:"Oppo A78",price:75000},
+  {name:"Vivo Y28",price:58000}
 ];
 
-let turnstileToken = "";
+let currentLanguage = "en";
 
-function turnstileSuccess(token){
-turnstileToken = token;
+function money(value){
+  return "LKR " + Number(value).toLocaleString("en-US");
 }
 
-function turnstileExpired(){
-turnstileToken = "";
-}
-
-function money(n){
-return "Rs. "+Math.round(n).toLocaleString("en-US");
+function getAdvance(price){
+  return price <= 100000 ? 5000 : Math.round(price * 0.30);
 }
 
 function renderPhones(){
-const s=document.getElementById("search").value.toLowerCase();
-const b=document.getElementById("brand").value;
-const c=document.getElementById("condition").value;
+  const list = document.getElementById("productList");
+  const calc = document.getElementById("calcPhone");
+  const formSelect = document.getElementById("phone_model");
 
-const list=phones.filter(p=>
-p.name.toLowerCase().includes(s)&&
-(!b||p.brand===b)&&
-(!c||p.condition===c)
-);
+  list.innerHTML = "";
+  calc.innerHTML = '<option value="">Select a phone</option>';
+  formSelect.innerHTML = '<option value="">Select a phone</option>';
 
-document.getElementById("products").innerHTML=list.map(p=>`
-<div class="card">
-<div class="phone">${p.icon}</div>
-<h3>${p.name}</h3>
-<div class="small">${p.brand} • ${p.condition}</div>
-<div class="price">${money(p.price)}</div>
-<div class="small">RAM: ${p.ram} | Storage: ${p.storage}</div>
-<button class="btn" onclick="selectPhone(${phones.indexOf(p)})">Apply for Installment</button>
-</div>
-`).join("")||"<p>No phones found.</p>";
+  phones.forEach((phone,index)=>{
+    const card = document.createElement("div");
+    card.className = "product";
+    card.innerHTML = `
+      <div class="phone-icon">📱</div>
+      <h3>${phone.name}</h3>
+      <div class="price">${money(phone.price)}</div>
+      <button type="button" onclick="selectPhone(${index})" data-en="Apply Now" data-si="දැන් අයදුම් කරන්න">
+        ${currentLanguage === "si" ? "දැන් අයදුම් කරන්න" : "Apply Now"}
+      </button>`;
+    list.appendChild(card);
+
+    const option1 = document.createElement("option");
+    option1.value = index;
+    option1.textContent = phone.name;
+    calc.appendChild(option1);
+
+    const option2 = document.createElement("option");
+    option2.value = phone.name;
+    option2.textContent = phone.name;
+    formSelect.appendChild(option2);
+  });
 }
 
-function fillPhoneOptions(){
-const select=document.getElementById("phone_model");
-
-phones.forEach(p=>{
-const option=document.createElement("option");
-option.value=p.name;
-option.textContent=p.name;
-select.appendChild(option);
-});
-}
-
-
-function selectPhone(i){
-  const p=phones[i];
-
-  document.getElementById("price").value=p.price;
-  document.getElementById("phone_model").value=p.name;
-
-  const advance = p.price <= 100000
-    ? 5000
-    : Math.round(p.price * 0.30);
-
-  document.getElementById("advance").value=advance;
-
+function selectPhone(index){
+  const phone = phones[index];
+  document.getElementById("phone_model").value = phone.name;
+  document.getElementById("price").value = phone.price;
+  document.getElementById("advance").value = getAdvance(phone.price);
   document.getElementById("application").scrollIntoView({behavior:"smooth"});
-  calculate();
 }
 
-
-function calculate(){
-const price=Number(document.getElementById("price").value);
-const advance=Number(document.getElementById("advance").value);
-const months=Number(document.getElementById("months").value);
-
-if(!Number.isFinite(price)||!Number.isFinite(advance)||!Number.isInteger(months)||price<=0||advance<5000||advance>=price||months<1||months>60){
-document.getElementById("result").innerText="Please enter valid amounts and months.";
-return;
+function calculateAdvance(){
+  const index = document.getElementById("calcPhone").value;
+  if(index === ""){
+    document.getElementById("calcPrice").textContent = "-";
+    document.getElementById("calcAdvance").textContent = "-";
+    return;
+  }
+  const phone = phones[Number(index)];
+  document.getElementById("calcPrice").textContent = money(phone.price);
+  document.getElementById("calcAdvance").textContent = money(getAdvance(phone.price));
 }
 
-const principal=price-advance;
-const r=0.03;
-const payment=principal*r/(1-Math.pow(1+r,-months));
-const total=advance+payment*months;
-
-document.getElementById("result").innerHTML=
-"Phone Price: "+money(price)+"<br>"+
-"Initial Payment: "+money(advance)+"<br>"+
-"Finance Amount: "+money(principal)+"<br>"+
-"Monthly Installment: "+money(payment)+"<br>"+
-"Total Interest: "+money(total-price)+"<br>"+
-"Total Payable: "+money(total);
-}
-
-document.getElementById("applicationForm").addEventListener("submit",async function(e){
-
-e.preventDefault();
-
-const status=document.getElementById("formStatus");
-const button=document.getElementById("submitBtn");
-
-if(!turnstileToken){
-status.textContent="Please complete the security check.";
-return;
-}
-
-const data={
-customer_name:document.getElementById("customer_name").value.trim(),
-nic_number:document.getElementById("nic_number").value.trim(),
-phone_number:document.getElementById("phone_number").value.trim(),
-address:document.getElementById("address").value.trim(),
-occupation:document.getElementById("occupation").value.trim(),
-monthly_income:document.getElementById("monthly_income").value,
-phone_model:document.getElementById("phone_model").value,
-consent_given:document.getElementById("consent_given").checked,
-turnstile_token:turnstileToken
-};
-
-button.disabled=true;
-button.textContent="Submitting...";
-status.textContent="Please wait...";
-
-try{
-
-const response=await fetch(
-SUPABASE_URL+"/functions/v1/submit-application",
-{
-method:"POST",
-headers:{
-"Content-Type":"application/json",
-"apikey":SUPABASE_PUBLISHABLE_KEY
-},
-body:JSON.stringify(data)
-}
-);
-
-const result=await response.json();
-
-if(!response.ok||!result.success){
-throw new Error(result.error||"Could not submit application.");
-}
-
-status.textContent="Your application was submitted successfully. Thank you!";
-
-document.getElementById("applicationForm").reset();
-
-turnstileToken="";
-
-if(window.turnstile){
-window.turnstile.reset();
-}
-
-}catch(error){
-
-status.textContent="Submission failed: "+error.message+". Please try again.";
-
-turnstileToken="";
-
-if(window.turnstile){
-window.turnstile.reset();
-}
-
-}finally{
-
-button.disabled=false;
-button.textContent="Submit Application";
-
-}
-
+document.getElementById("phone_model").addEventListener("change",function(){
+  const phone = phones.find(p=>p.name === this.value);
+  if(!phone) return;
+  document.getElementById("price").value = phone.price;
+  document.getElementById("advance").value = getAdvance(phone.price);
 });
 
-fillPhoneOptions();
-renderPhones();
+function setLanguage(language){
+  currentLanguage = language;
+  document.documentElement.lang = language;
 
+  document.querySelectorAll("[data-en][data-si]").forEach(element=>{
+    element.textContent = element.getAttribute("data-" + language);
+  });
+
+  document.getElementById("siBtn").classList.toggle("active",language==="si");
+  document.getElementById("enBtn").classList.toggle("active",language==="en");
+
+  renderPhones();
+}
+
+document.getElementById("applicationForm").addEventListener("submit",async function(event){
+  event.preventDefault();
+
+  const message = document.getElementById("formMessage");
+  const button = document.getElementById("submitBtn");
+  const turnstileToken = document.querySelector('[name="cf-turnstile-response"]')?.value;
+
+  if(!turnstileToken){
+    message.textContent = currentLanguage==="si"
+      ? "කරුණාකර ආරක්ෂක පරීක්ෂාව සම්පූර්ණ කරන්න."
+      : "Please complete the security check.";
+    return;
+  }
+
+  const phone = phones.find(p=>p.name === document.getElementById("phone_model").value);
+  if(!phone){
+    message.textContent = currentLanguage==="si" ? "දුරකථනයක් තෝරන්න." : "Please select a phone.";
+    return;
+  }
+
+  const data = {
+    customer_name: document.getElementById("customer_name").value.trim(),
+    nic_number: document.getElementById("nic_number").value.trim(),
+    phone_number: document.getElementById("phone_number").value.trim(),
+    address: document.getElementById("address").value.trim(),
+    occupation: document.getElementById("occupation").value.trim(),
+    monthly_income: Number(document.getElementById("monthly_income").value),
+    phone_model: phone.name,
+    consent_given: document.getElementById("consent").checked,
+    turnstileToken: turnstileToken
+  };
+
+  if(!data.consent_given){
+    message.textContent = currentLanguage==="si" ? "කරුණාකර එකඟතාව ලබාදෙන්න." : "Please confirm your consent.";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = currentLanguage==="si" ? "යවමින් පවතී..." : "Submitting...";
+
+  try{
+    const response = await fetch(SUPABASE_URL + "/functions/v1/submit-application",{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "apikey":SUPABASE_PUBLISHABLE_KEY
+      },
+      body:JSON.stringify(data)
+    });
+
+    const result = await response.json();
+
+    if(!response.ok){
+      throw new Error(result.error || "Submission failed");
+    }
+
+    document.getElementById("confirmedAdvance").textContent = money(getAdvance(phone.price));
+    document.getElementById("paymentInfo").classList.remove("hidden");
+    document.getElementById("applicationForm").classList.add("hidden");
+    message.textContent = "";
+    document.getElementById("paymentInfo").scrollIntoView({behavior:"smooth"});
+
+  }catch(error){
+    console.error(error);
+    message.textContent = currentLanguage==="si"
+      ? "අයදුම්පත යැවීමට නොහැකි විය. නැවත උත්සාහ කරන්න."
+      : "Could not submit application. Please try again.";
+    button.disabled = false;
+  }
+});
+
+renderPhones();
 </script>
+
 </body>
 </html>
