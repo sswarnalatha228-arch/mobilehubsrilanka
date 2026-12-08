@@ -360,7 +360,7 @@ document.getElementById("applicationForm").addEventListener("submit",async funct
     monthly_income: Number(document.getElementById("monthly_income").value),
     phone_model: phone.name,
     consent_given: document.getElementById("consent").checked,
-    turnstileToken: turnstileToken
+    turnstile_token: turnstileToken
   };
 
   if(!data.consent_given){
