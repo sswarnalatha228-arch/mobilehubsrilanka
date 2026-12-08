@@ -250,15 +250,23 @@ select.appendChild(option);
 });
 }
 
+
 function selectPhone(i){
-const p=phones[i];
+  const p=phones[i];
 
-document.getElementById("price").value=p.price;
-document.getElementById("phone_model").value=p.name;
+  document.getElementById("price").value=p.price;
+  document.getElementById("phone_model").value=p.name;
 
-document.getElementById("application").scrollIntoView({behavior:"smooth"});
-calculate();
+  const advance = p.price <= 100000
+    ? 5000
+    : Math.round(p.price * 0.30);
+
+  document.getElementById("advance").value=advance;
+
+  document.getElementById("application").scrollIntoView({behavior:"smooth"});
+  calculate();
 }
+
 
 function calculate(){
 const price=Number(document.getElementById("price").value);
