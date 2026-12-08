@@ -36,6 +36,8 @@ input[type=checkbox]{width:auto;margin-right:8px}
 .checkline input{width:auto;margin-top:6px}
 .small{font-size:13px;color:#cbd5e1}
 .result{background:#0b1220;padding:15px;border-radius:8px;margin-top:15px}
+.result p{margin:7px 0}
+.result strong{color:#38bdf8}
 footer{text-align:center;padding:25px;background:#111c31;color:#cbd5e1}
 .hidden{display:none}
 button:disabled{opacity:.5;cursor:not-allowed}
@@ -68,17 +70,45 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </section>
 
 <section class="container">
-  <h2 data-en="Advance Payment Calculator" data-si="මුල් ගෙවීම ගණනය කිරීම">Advance Payment Calculator</h2>
+  <h2 data-en="Payment & Installment Calculator" data-si="මුල් ගෙවීම සහ මාසික වාරික ගණනය">Payment & Installment Calculator</h2>
+
   <div class="panel">
     <label data-en="Select Phone" data-si="දුරකථනය තෝරන්න">Select Phone</label>
     <select id="calcPhone" onchange="calculateAdvance()">
       <option value="">Select a phone</option>
     </select>
+
+    <label data-en="Payment Period" data-si="වාරික කාලය">Payment Period</label>
+    <select id="period" onchange="calculateAdvance()">
+      <option value="6">6 Months</option>
+      <option value="12" selected>12 Months</option>
+      <option value="18">18 Months</option>
+      <option value="24">24 Months</option>
+    </select>
+
     <div class="result">
       <p><span data-en="Phone Price:" data-si="දුරකථනයේ මිල:">Phone Price:</span> <strong id="calcPrice">-</strong></p>
       <p><span data-en="Advance Payment:" data-si="මුල් ගෙවීම:">Advance Payment:</span> <strong id="calcAdvance">-</strong></p>
-      <p class="small" data-en="Up to LKR 100,000: LKR 5,000 advance. Above LKR 100,000: 30% advance." data-si="රු. 100,000 දක්වා: රු. 5,000 මුල් ගෙවීම. ඊට වැඩි නම්: 30% මුල් ගෙවීම.">Up to LKR 100,000: LKR 5,000 advance. Above LKR 100,000: 30% advance.</p>
+      <p><span data-en="Remaining Balance:" data-si="ඉතිරි මුදල:">Remaining Balance:</span> <strong id="calcBalance">-</strong></p>
+      <p><span data-en="Monthly Interest:" data-si="මාසික පොලිය:">Monthly Interest:</span> <strong>3%</strong></p>
+      <hr style="border-color:#475569;margin:12px 0">
+      <p><span data-en="Monthly Installment:" data-si="මාසික වාරිකය:">Monthly Installment:</span> <strong id="monthlyInstallment">-</strong></p>
+      <p><span data-en="Total Interest:" data-si="මුළු පොලිය:">Total Interest:</span> <strong id="totalInterest">-</strong></p>
+      <p><span data-en="Total Installment Payments:" data-si="වාරිකව ගෙවන මුළු මුදල:">Total Installment Payments:</span> <strong id="totalPayments">-</strong></p>
+      <p><span data-en="Total Amount (including advance):" data-si="අත්තිකාරම සමඟ මුළු ගෙවීම:">Total Amount (including advance):</span> <strong id="grandTotal">-</strong></p>
     </div>
+
+    <p class="small" style="margin-top:12px"
+       data-en="Interest is calculated monthly at 3% on the reducing outstanding balance. Figures are estimates and may be rounded."
+       data-si="ඉතිරි ශේෂ මුදලට මාසිකව 3% පොලිය ගණනය කරයි. පෙන්වන මුදල් ආසන්න ගණනය කිරීම් වන අතර වටකුරු කළ හැක.">
+       Interest is calculated monthly at 3% on the reducing outstanding balance. Figures are estimates and may be rounded.
+    </p>
+
+    <p class="small" style="margin-top:8px"
+       data-en="Advance up to LKR 100,000: LKR 5,000. Above LKR 100,000: 30%."
+       data-si="රු. 100,000 දක්වා: රු. 5,000 මුල් ගෙවීම. ඊට වැඩි නම්: 30% මුල් ගෙවීම.">
+       Advance up to LKR 100,000: LKR 5,000. Above LKR 100,000: 30%.
+    </p>
   </div>
 </section>
 
@@ -160,11 +190,33 @@ const phones = [
 let currentLanguage = "en";
 
 function money(value){
-  return "LKR " + Number(value).toLocaleString("en-US");
+  return "LKR " + Math.round(Number(value)).toLocaleString("en-US");
 }
 
 function getAdvance(price){
   return price <= 100000 ? 5000 : Math.round(price * 0.30);
+}
+
+/* 3% monthly reducing balance installment calculation */
+function calculateLoan(balance,months){
+  const rate = 0.03;
+
+  if(balance <= 0 || months <= 0){
+    return {monthly:0,totalInterest:0,totalPayments:0};
+  }
+
+  const monthly = balance * rate /
+    (1 - Math.pow(1 + rate, -months));
+
+  const roundedMonthly = Math.round(monthly);
+  const totalPayments = roundedMonthly * months;
+  const totalInterest = totalPayments - balance;
+
+  return {
+    monthly:roundedMonthly,
+    totalInterest:totalInterest,
+    totalPayments:totalPayments
+  };
 }
 
 function renderPhones(){
@@ -183,7 +235,7 @@ function renderPhones(){
       <div class="phone-icon">📱</div>
       <h3>${phone.name}</h3>
       <div class="price">${money(phone.price)}</div>
-      <button type="button" onclick="selectPhone(${index})" data-en="Apply Now" data-si="දැන් අයදුම් කරන්න">
+      <button type="button" onclick="selectPhone(${index})">
         ${currentLanguage === "si" ? "දැන් අයදුම් කරන්න" : "Apply Now"}
       </button>`;
     list.appendChild(card);
@@ -202,29 +254,54 @@ function renderPhones(){
 
 function selectPhone(index){
   const phone = phones[index];
+
   document.getElementById("phone_model").value = phone.name;
   document.getElementById("price").value = phone.price;
   document.getElementById("advance").value = getAdvance(phone.price);
+
+  document.getElementById("calcPhone").value = index;
+  calculateAdvance();
+
   document.getElementById("application").scrollIntoView({behavior:"smooth"});
 }
 
 function calculateAdvance(){
   const index = document.getElementById("calcPhone").value;
+
   if(index === ""){
-    document.getElementById("calcPrice").textContent = "-";
-    document.getElementById("calcAdvance").textContent = "-";
+    ["calcPrice","calcAdvance","calcBalance","monthlyInstallment","totalInterest","totalPayments","grandTotal"].forEach(id=>{
+      document.getElementById(id).textContent = "-";
+    });
     return;
   }
+
   const phone = phones[Number(index)];
+  const advance = getAdvance(phone.price);
+  const balance = phone.price - advance;
+  const months = Number(document.getElementById("period").value);
+
+  const loan = calculateLoan(balance,months);
+
   document.getElementById("calcPrice").textContent = money(phone.price);
-  document.getElementById("calcAdvance").textContent = money(getAdvance(phone.price));
+  document.getElementById("calcAdvance").textContent = money(advance);
+  document.getElementById("calcBalance").textContent = money(balance);
+  document.getElementById("monthlyInstallment").textContent = money(loan.monthly);
+  document.getElementById("totalInterest").textContent = money(loan.totalInterest);
+  document.getElementById("totalPayments").textContent = money(loan.totalPayments);
+  document.getElementById("grandTotal").textContent = money(advance + loan.totalPayments);
 }
 
 document.getElementById("phone_model").addEventListener("change",function(){
   const phone = phones.find(p=>p.name === this.value);
+
   if(!phone) return;
+
   document.getElementById("price").value = phone.price;
   document.getElementById("advance").value = getAdvance(phone.price);
+
+  const index = phones.findIndex(p=>p.name === phone.name);
+  document.getElementById("calcPhone").value = index;
+  calculateAdvance();
 });
 
 function setLanguage(language){
@@ -239,6 +316,7 @@ function setLanguage(language){
   document.getElementById("enBtn").classList.toggle("active",language==="en");
 
   renderPhones();
+  calculateAdvance();
 }
 
 document.getElementById("applicationForm").addEventListener("submit",async function(event){
@@ -256,6 +334,7 @@ document.getElementById("applicationForm").addEventListener("submit",async funct
   }
 
   const phone = phones.find(p=>p.name === document.getElementById("phone_model").value);
+
   if(!phone){
     message.textContent = currentLanguage==="si" ? "දුරකථනයක් තෝරන්න." : "Please select a phone.";
     return;
